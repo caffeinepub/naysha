@@ -1,0 +1,87 @@
+// Version: 1.0.0
+type CareStyle__739188919 = {#balanced; #gentle; #motivating};
+type ChatMessage__312923989 =
+  {
+    content : Text;
+    id : Nat;
+    role : {#assistant; #user};
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DmEntry__163695915 =
+  {
+    id : Nat;
+    messageText : Text;
+    platform : Platform__246971956;
+    senderName : Text;
+    status : DmStatus__382336169;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type DmStatus__382336169 = {#archived; #pending; #replied};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MoodCheckIn__792716562 =
+  {
+    id : Nat;
+    moodEmoji : Text;
+    moodLevel : MoodLevel__136370752;
+    note : Text;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type MoodLevel__136370752 = Nat;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Platform__246971956 = {#instagram; #snapchat};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserProfile__446616884 =
+  {
+    careStyle : CareStyle__739188919;
+    createdAt : Timestamp__301639476;
+    name : Text
+  };
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable chatCounter : {var value : Nat};
+  stable chatState :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ChatMessage__312923989]];
+      var elementIndex : Nat__490723111
+    };
+  stable checkInCounter : {var value : Nat};
+  stable checkInState :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MoodCheckIn__792716562]];
+      var elementIndex : Nat__490723111
+    };
+  stable dmCounter : {var value : Nat};
+  stable dmState :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DmEntry__163695915]];
+      var elementIndex : Nat__490723111
+    };
+  stable profileState :
+    {
+      var root : Node__46230540<UserId__158757552, UserProfile__446616884>;
+      var size : Nat__490723111
+    }
+};

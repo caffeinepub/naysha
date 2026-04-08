@@ -1,0 +1,27 @@
+{
+  "overview": "Naysha is a personal AI companion app that takes care of your wellbeing with daily mood check-ins, warm affirmations, and wellness chats. It also helps you manage your Instagram and Snapchat DMs by suggesting smart, personalized replies so you never feel overwhelmed by messages.",
+  "features": [
+    "Daily mood check-ins with emoji-based selection",
+    "AI-generated personalized wellness messages and affirmations",
+    "Chat-style conversation with Naysha AI companion",
+    "Weekly wellness trend summaries",
+    "Instagram and Snapchat DM paste-and-reply tool",
+    "AI suggests 3 smart reply options per DM",
+    "Copy-to-clipboard reply workflow",
+    "DM inbox with replied/archived tracking",
+    "Bottom tab navigation: Home, DM Inbox, Wellness Trends, Profile",
+    "Mobile-first warm feminine design",
+    "Login via Internet Identity"
+  ],
+  "category": "productivity",
+  "tags": [
+    "ai",
+    "companion",
+    "wellness",
+    "social-media",
+    "dm-management",
+    "mental-health",
+    "mobile"
+  ],
+  "last_updated": "2026-04-08T22:46:57.909Z"
+}

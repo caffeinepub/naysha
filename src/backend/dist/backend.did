@@ -1,0 +1,121 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type WeeklySummary = 
+ record {
+   averageMood: float64;
+   checkInCount: nat;
+   checkIns: vec MoodCheckIn;
+   weekEnd: Timestamp;
+   weekStart: Timestamp;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   careStyle: CareStyle;
+   createdAt: Timestamp;
+   name: text;
+ };
+type UserId = principal;
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type ReplySuggestions = 
+ record {
+   dmId: nat;
+   suggestions: vec text;
+ };
+type Platform = 
+ variant {
+   instagram;
+   snapchat;
+ };
+type MoodLevel = nat;
+type MoodCheckIn = 
+ record {
+   id: nat;
+   moodEmoji: text;
+   moodLevel: MoodLevel;
+   note: text;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type DmStatus = 
+ variant {
+   archived;
+   pending;
+   replied;
+ };
+type DmEntry = 
+ record {
+   id: nat;
+   messageText: text;
+   platform: Platform;
+   senderName: text;
+   status: DmStatus;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type ChatMessage = 
+ record {
+   content: text;
+   id: nat;
+   role: variant {
+           assistant;
+           user;
+         };
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type CareStyle = 
+ variant {
+   balanced;
+   gentle;
+   motivating;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addDmEntry: (platform: Platform, senderName: text, messageText: text) ->
+   (DmEntry);
+  addMoodCheckIn: (moodLevel: MoodLevel, moodEmoji: text, note: text) ->
+   (MoodCheckIn);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  generateReplySuggestions: (dmId: nat) -> (ReplySuggestions);
+  generateWellnessMessage: (moodLevel: MoodLevel, moodEmoji: text) -> (text);
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getChatHistory: (limit: nat) -> (vec ChatMessage) query;
+  getDmEntries: () -> (vec DmEntry) query;
+  getMoodCheckIns: () -> (vec MoodCheckIn) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  getWeeklySummary: (weekStart: Timestamp) -> (WeeklySummary) query;
+  isCallerAdmin: () -> (bool) query;
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  sendChatMessage: (content: text) -> (ChatMessage);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  transformResponse: (input: TransformationInput) ->
+   (TransformationOutput) query;
+  updateDmStatus: (dmId: nat, status: DmStatus) -> ();
+}
